@@ -215,6 +215,9 @@
       const first = 4 + off;                 // first concern column
       const n = colNames.length;
       const nCols = first + n;               // last column = row Total
+      // Widen columns so big amounts do not show as ##### (incl. Total column past the summary width)
+      for (let c = 4; c <= nCols; c++) ws.getColumn(c).width = Math.max(ws.getColumn(c).width || 0, 20);
+      ws.getColumn(2).width = Math.max(ws.getColumn(2).width || 0, 42);
       const lastConc = xlCol(first + n - 1);
       ws.mergeCells(r, 1, r, nCols);
       const bCell = ws.getCell(r, 1);
