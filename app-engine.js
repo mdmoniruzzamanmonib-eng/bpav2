@@ -743,7 +743,7 @@
   let syncProg = { running: false, phase: '', pct: 0, msg: '', bad: false };
   function paintSyncStatus() {
     const running = syncProg.running;
-    const text = running ? `${syncProg.phase} Â· ${syncProg.pct}%` : (syncProg.msg || 'Idle');
+    const text = running ? `${syncProg.phase} . ${syncProg.pct}%` : (syncProg.msg || 'Idle');
     if (window.BPASync) window.BPASync.updateBadge(running ? '☁ ' + text : (syncProg.msg || '☁ Drive Ready'), running ? '' : (syncProg.bad ? 'err' : 'ok'));
     const t = $('syncStatusText'); if (t) t.textContent = text;
     const bar = $('syncStatusBar'); if (bar) bar.style.width = syncProg.pct + '%';
@@ -1160,7 +1160,7 @@
         : 'ðŸ“… All Dates';
     }
     if ($('idSummary')) {
-      $('idSummary').textContent = `${state.entries.length.toLocaleString()} Rows Â· ${unidentified.size} Unidentified`;
+      $('idSummary').textContent = `${state.entries.length.toLocaleString()} Rows . ${unidentified.size} Unidentified`;
     }
     if ($('notifBtn')) $('notifBtn').textContent = `ðŸ”” ${totalAlerts}`;
     if ($('status')) $('status').textContent = navigator.onLine ? 'Online' : 'Offline';
@@ -1394,7 +1394,7 @@
 
     const u = state.currentUser;
     $('homeGreet').textContent = `Welcome, ${(u && (u.name || u.userId)) || 'User'}`;
-    $('homeSub').textContent = `${(state.orgs[0] && state.orgs[0].name) || 'Nabil Group'} Â· ${rows.length.toLocaleString()} Transactions Loaded`;
+    $('homeSub').textContent = `${(state.orgs[0] && state.orgs[0].name) || 'Nabil Group'} . ${rows.length.toLocaleString()} Transactions Loaded`;
 
     $('homeStatGrid').innerHTML = `
       <div class="exec-stat"><div class="lbl">Total Debit (Outflow)</div><div class="val">${fmtCompact(dr)}</div><div class="sub">${fmt(dr)}</div></div>
@@ -1814,7 +1814,7 @@
           batchCtx.base = (i / n) * 100;
           batchCtx.span = 100 / n;
           batchCtx.current = null;
-          outer(batchCtx.base, `FILE ${i + 1} / ${n} Â· ${f.name}`);
+          outer(batchCtx.base, `FILE ${i + 1} / ${n} . ${f.name}`);
           try {
             await handleGenericFileImport(f);
           } catch (e) {
@@ -1825,11 +1825,11 @@
           const st = batchCtx.current;
           if (st && st.count) {
             saved += st.count;
-            const dupTxt = st.dups ? ` Â· ${st.dups.toLocaleString()} duplicate skipped` : '';
-            lines.push({ ok: true, text: `” ${f.name} "” ${st.count.toLocaleString()} new rows saved${dupTxt} Â· concern: ${st.concerns.join(', ') || 'Unassigned'}` });
+            const dupTxt = st.dups ? ` . ${st.dups.toLocaleString()} duplicate skipped` : '';
+            lines.push({ ok: true, text: `” ${f.name} "” ${st.count.toLocaleString()} new rows saved${dupTxt} . concern: ${st.concerns.join(', ') || 'Unassigned'}` });
             st.banks.forEach((b) => {
               const tag = b.listed ? `${b.bank || 'listed'}` : 'not in Bank Setup';
-              lines.push({ ok: true, text: `      â†³ ${b.ledger} [${tag}] Â· ${b.rows.toLocaleString()} rows${b.concern ? ` Â· ${b.concern}` : ''}` });
+              lines.push({ ok: true, text: `      â†³ ${b.ledger} [${tag}] . ${b.rows.toLocaleString()} rows${b.concern ? ` . ${b.concern}` : ''}` });
             });
           } else if (st && st.dups) {
             lines.push({ ok: false, text: `⚠ ${f.name} "” all ${st.dups.toLocaleString()} rows already in data, nothing added` });
@@ -2193,7 +2193,7 @@
 
     const prof = getBankProfile(curB);
     $('bankProfileBanner').innerHTML = prof
-      ? `<div><b>${esc(prof.bankName || curB)}</b> Â· A/C: <code>${esc(prof.acNo || '"”')}</code> Â· Branch: ${esc(prof.branch || '"”')} Â· Concern: <span class="chip">${esc(prof.concern || 'UNASSIGNED')}</span></div><button type="button" class="btn ghost" id="editThisBankBtn" style="padding:5px 12px;font-size:12px"> Edit Info</button>`
+      ? `<div><b>${esc(prof.bankName || curB)}</b> . A/C: <code>${esc(prof.acNo || '"”')}</code> . Branch: ${esc(prof.branch || '"”')} . Concern: <span class="chip">${esc(prof.concern || 'UNASSIGNED')}</span></div><button type="button" class="btn ghost" id="editThisBankBtn" style="padding:5px 12px;font-size:12px"> Edit Info</button>`
       : `<div class="muted">Ledger <b>${esc(curB || '"”')}</b> has no Bank Profile mapped yet.</div><button type="button" class="btn" id="editThisBankBtn" style="padding:5px 12px;font-size:12px">+ Assign Bank Profile</button>`;
     if ($('editThisBankBtn') && curB) $('editThisBankBtn').onclick = () => openBankProfileModal(prof || { ledger: curB });
 
@@ -2833,7 +2833,7 @@
     $('sumExecBanner').innerHTML = `
       <div>
         <h3 class="exec-rep-title">EXECUTIVE BANK POSTING MATRIX "” ${modeTxt}</h3>
-        <div class="exec-rep-sub">${esc((state.orgs[0] && state.orgs[0].name) || 'NABIL GROUP')} Â· ${from || 'ALL'} to ${to || 'PRESENT'}</div>
+        <div class="exec-rep-sub">${esc((state.orgs[0] && state.orgs[0].name) || 'NABIL GROUP')} . ${from || 'ALL'} to ${to || 'PRESENT'}</div>
       </div>
       <div class="exec-rep-pills">
         <span class="exec-rep-pill">${activeBanks.length} Banks</span>
@@ -3168,7 +3168,7 @@
       }
       const res = await syncNow({});
       const ok = !!(res && res.ok);
-      toast(ok ? 'Synced with server' + (res.pushed ? ` Â· ${res.pushed.toLocaleString()} change(s) sent` : '') : 'Sync note: ' + ((res && (res.error || (res.offline ? 'Offline' : 'pending'))) || 'pending'), !ok);
+      toast(ok ? 'Synced with server' + (res.pushed ? ` . ${res.pushed.toLocaleString()} change(s) sent` : '') : 'Sync note: ' + ((res && (res.error || (res.offline ? 'Offline' : 'pending'))) || 'pending'), !ok);
     };
 
     $('bkExportJson').onclick = () => exportBackup('json');
@@ -3280,7 +3280,7 @@
       const cc = (prefix) => Array.from(document.querySelectorAll(`[data-cc="${prefix}"]:checked`)).map((x) => x.value);
       pBox.innerHTML = (p.users || []).map((u) => `
         <div class="user-row" style="flex-wrap:wrap">
-          <div><b>${esc(u.userId)}</b> Â· ${esc(u.name)} <span class="muted">Â· ${esc(u.designation || '')} Â· emp ${esc(u.employeeId || '')} Â· ${esc(u.contact || '')} Â· ${esc(u.email || '')} Â· joined ${esc(u.joinDate || '')}</span></div>
+          <div><b>${esc(u.userId)}</b> . ${esc(u.name)} <span class="muted">. ${esc(u.designation || '')} . emp ${esc(u.employeeId || '')} . ${esc(u.contact || '')} . ${esc(u.email || '')} . joined ${esc(u.joinDate || '')}</span></div>
           <div class="row" style="margin-top:6px;flex-wrap:wrap">
             <select data-role="${esc(u.id)}">${roleOptions('VIEWER')}</select>
             ${concernCheckboxes(u.id, [])}
@@ -3290,7 +3290,7 @@
         </div>`).join('') || '<span class="muted">Kono pending registration nei.</span>';
       aBox.innerHTML = (l.users || []).filter((u) => u.status === 'approved').map((u) => `
         <div class="user-row" style="flex-wrap:wrap">
-          <div><b>${esc(u.userId)}</b> (${esc(u.role)}) Â· <span class="muted">${esc(u.name)}</span></div>
+          <div><b>${esc(u.userId)}</b> (${esc(u.role)}) . <span class="muted">${esc(u.name)}</span></div>
           <div class="row" style="margin-top:6px;flex-wrap:wrap">
             <select data-role="${esc(u.id)}">${roleOptions(u.role)}</select>
             ${u.role === 'ADMIN' ? '<span class="muted">Admin: all concerns</span>' : concernCheckboxes(u.id, u.concerns || [])}
@@ -3438,7 +3438,7 @@
       const heads = presentHeadsOf(ddBank);
       detail = `
         <div class="user-row" style="margin-top:12px"><div>
-          <b>${esc(b.ledger || ddBank)}</b> Â· ${esc(b.bankName || '"”')} Â· A/C: <code>${esc(b.acNo || '"”')}</code> Â· Concern: <span class="chip">${esc(norm(b.concern) || 'UNASSIGNED')}</span>
+          <b>${esc(b.ledger || ddBank)}</b> . ${esc(b.bankName || '"”')} . A/C: <code>${esc(b.acNo || '"”')}</code> . Concern: <span class="chip">${esc(norm(b.concern) || 'UNASSIGNED')}</span>
         </div></div>
         <div class="row" style="margin:12px 0 8px;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn" data-dd-head="ALL">All heads (${bankRowsOf(ddBank).length})</button>
@@ -3493,7 +3493,7 @@
       colCtx.dd.pre = rowsAll;
       const rows = applyColFilter(rowsAll, colCtx.dd, DD_COLS);
       const total = rows.reduce((a, r) => a + rowAmount(r, amode), 0);
-      $('ddCount').textContent = `${rows.length} entr${rows.length === 1 ? 'y' : 'ies'} Â· ${fmt(total)}`;
+      $('ddCount').textContent = `${rows.length} entr${rows.length === 1 ? 'y' : 'ies'} . ${fmt(total)}`;
       $('ddDelAll').disabled = !rows.length || !canEdit();
       $('ddTable').innerHTML = rows.length ? `<table><thead><tr>
           ${theadHtml(colCtx.dd, DD_COLS).replace('<tr>', '').replace('</tr>', '')}<th></th>
@@ -3566,7 +3566,7 @@
     const keyOf = (r) => {
       if (cu.group === 'concern') return getRowConcern(r);
       if (cu.group === 'head') return headOf(r, amode) || '"”';
-      if (cu.group === 'bank_head') return `${norm(r.ledger)} Â· ${headOf(r, amode) || '"”'}`;
+      if (cu.group === 'bank_head') return `${norm(r.ledger)} . ${headOf(r, amode) || '"”'}`;
       return norm(r.ledger);
     };
     const m = new Map();
@@ -3610,7 +3610,7 @@
       const max = Math.max(...list.map((o) => o.dr + o.cr), 1);
       return list.slice(0, 12).map((o) => `
         <div style="margin:9px 0">
-          <div class="row" style="justify-content:space-between;font-size:12.5px;gap:8px"><b>${esc(o.key)}</b><span class="muted">${fmt(o.dr)} Dr Â· ${fmt(o.cr)} Cr</span></div>
+          <div class="row" style="justify-content:space-between;font-size:12.5px;gap:8px"><b>${esc(o.key)}</b><span class="muted">${fmt(o.dr)} Dr . ${fmt(o.cr)} Cr</span></div>
           <div style="height:8px;border-radius:99px;background:rgba(148,163,184,.25);overflow:hidden;display:flex">
             <div style="width:${(o.dr / max * 100).toFixed(2)}%;background:#ef4444"></div>
             <div style="width:${(o.cr / max * 100).toFixed(2)}%;background:#10b981"></div>
@@ -3801,8 +3801,8 @@
           <button type="button" class="btn ghost" id="rcClear">Clear checks</button>
         </div>
         <div class="kpis" style="margin-bottom:12px">
-          <div class="kpi"><span class="muted">Checked</span><b>${chk.length} Â· ${fmtCompact(sumOf(chk, 'dr') + sumOf(chk, 'cr'))}</b></div>
-          <div class="kpi"><span class="muted">Unchecked</span><b>${unc.length} Â· ${fmtCompact(sumOf(unc, 'dr') + sumOf(unc, 'cr'))}</b></div>
+          <div class="kpi"><span class="muted">Checked</span><b>${chk.length} . ${fmtCompact(sumOf(chk, 'dr') + sumOf(chk, 'cr'))}</b></div>
+          <div class="kpi"><span class="muted">Unchecked</span><b>${unc.length} . ${fmtCompact(sumOf(unc, 'dr') + sumOf(unc, 'cr'))}</b></div>
           <div class="kpi"><span class="muted">Debit (all)</span><b>${fmtCompact(sumOf(all, 'dr'))}</b></div>
           <div class="kpi"><span class="muted">Credit (all)</span><b>${fmtCompact(sumOf(all, 'cr'))}</b></div>
         </div>
@@ -4096,7 +4096,7 @@
     const msg = (prof ? `Delete bank account "${key}"` : `Delete unlisted account "${key}"`)
       + ` and its ${cnt} entr${cnt === 1 ? 'y' : 'ies'}? This cannot be undone.`;
     confirmThenAuthorize(msg, () => {
-      withOkLoader('Deleting Bank Account', `${key} Â· ${cnt} ENTRIES`, async () => {
+      withOkLoader('Deleting Bank Account', `${key} . ${cnt} ENTRIES`, async () => {
         state.banks = state.banks.filter((b) => norm(b.ledger) !== key);
         state.entries = state.entries.filter((r) => norm(r.ledger) !== key);
         rebuildBankMap();
@@ -4613,7 +4613,7 @@
     const loose = T.has.entries ? new Set(T.entries.filter((e) => !bankConcern.get(norm(e.ledger))).map((e) => norm(e.ledger))) : new Set();
     const row = (label, inFile, has, cur) => `<tr><td>${label}</td><td class="num">${has ? inFile.toLocaleString() : '"”'}</td><td class="num">${cur.toLocaleString()}</td><td>${has ? 'Replace' : 'Keep as is'}</td></tr>`;
     openModal('ðŸ“‚ Restore Backup', `
-      <p class="muted" style="margin-top:0">${esc(file.name)}${T.legacy ? ' Â· older backup format (auto-converted)' : ''}</p>
+      <p class="muted" style="margin-top:0">${esc(file.name)}${T.legacy ? ' . older backup format (auto-converted)' : ''}</p>
       <div class="tablewrap"><table>
         <thead><tr><th>Section</th><th class="num">In file</th><th class="num">Now in app</th><th>Action</th></tr></thead>
         <tbody>
