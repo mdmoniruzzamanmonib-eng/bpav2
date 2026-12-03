@@ -1,0 +1,1 @@
+// This will be a full replacement of the syncNow function
