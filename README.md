@@ -152,3 +152,13 @@ Head Posting and Bank-wise views are no longer in the menu (code kept). "All Ban
 - Every change is stored in one Drive folder `BPA_Central` (`auth.json`, `org_<id>.json`). Drive keeps the file history for backup.
 - Non-admin users are locked to their concern; a bank saved by them lands in their concern.
 - Tested in a browser against the real `Code.gs` run in a Node shim (first-run setup, registration, approval, operator upload, duplicate re-upload, fresh-browser load). The live Apps Script URL could not be reached from the build sandbox, so re-check sign-in once after deploying.
+
+## v20 — Fast sync, month-file storage, delete check on server
+
+- Entries are stored in one Drive file per month (`ent_<orgId>_<YYYY-MM>.json`). Shared data (banks, concerns, heads, uploads, settings) stays in `org_<orgId>.json`.
+- Sync sends only changes (add / edit / delete) in batches of 1000 and the server touches only the month files involved.
+- Pull is incremental: the device remembers the last server revision and asks only for rows changed since then. A full copy is sent only on first sync, after a bank/concern change, or when the device is too old for the delete history.
+- Login shows the saved data at once; sync runs in the background and refreshes the screen when done.
+- Background picture is not synced (stays per device). Delete / remove-user confirmation checks the password on the server.
+- Legacy `org_<id>.json` with all entries is split into month files automatically on first use.
+- CSV import: line breaks inside a cell are not supported; replace them with spaces before importing.
